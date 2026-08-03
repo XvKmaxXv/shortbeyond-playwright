@@ -1,0 +1,120 @@
+config:
+  target: "http://localhost:3333/api"
+
+  payload:
+    path: "../data/usuarios.csv"
+    fields:
+      - "name"
+      - "email"
+      - "password"
+
+  phases:
+    - name: "warmup"
+      duration: 30
+      arrivalRate: 5
+
+    - name: "ramp-up"
+      duration: 30
+      arrivalRate: 5
+      rampTo: 20
+
+    - name: "spike"
+      duration: 30
+      arrivalRate: 100
+
+    - name: "drop"
+      duration: 10
+      arrivalRate: 100
+      rampTo: 10
+
+    - name: "recovery"
+      duration: 10
+      arrivalRate: 5
+
+  default:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Criar Link"
+    weight: 50
+    flow:
+      - post:
+          url: "/auth/login"
+          json:
+            email: "{{ email }}"
+            password: "{{ password }}"
+          capture:
+            json: "$.data.token"
+            as: "authToken"
+          expect:
+            - statusCode: 200
+            - hasProperty: "data.token"
+            - match:
+                json: "$.message"
+                value: "Login realizado com sucesso!"
+
+      - post:
+          url: "/links"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+          json:
+            original_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            title: "Rick Rolling"
+          expect:
+            - statusCode: 201
+            - hasProperty: "data.short_code"
+
+  - name: "Listar Links"
+    weight: 30
+    flow:
+      - post:
+          url: "/auth/login"
+          json:
+            email: "{{ email }}"
+            password: "{{ password }}"
+          capture:
+            json: "$.data.token"
+            as: "authToken"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/links"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+          expect:
+            - statusCode: 200
+            - hasProperty: "data"
+
+  - name: "Fluxo Completo"
+    weight: 20
+    flow:
+      - post:
+          url: "/auth/login"
+          json:
+            email: "{{ email }}"
+            password: "{{ password }}"
+          capture:
+            json: "$.data.token"
+            as: "authToken"
+          expect:
+            - statusCode: 200
+
+      - post:
+          url: "/links"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+          json:
+            original_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            title: "Rick Rolling"
+          expect:
+            - statusCode: 201
+
+      - get:
+          url: "/links"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+          expect:
+            - statusCode: 200
+            - hasProperty: "data"

@@ -1,0 +1,27 @@
+meta {
+  name: Obter lista de Links
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3333/api/links
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFLWVFDWTJSSjNWS1cyVldUNDNSQzJONzciLCJleHAiOjE3ODU0MzA2MzIsImlhdCI6MTc4NTM0NDIzMn0.UycudM3GD65MvrbmndL5PZIWWcO2RXO-vdcJl0zV5mo
+}
+
+body:json {
+  {
+    "original_url": "https://secure.runescape.com/m=news/l=3/adiante-em-fevereiro-atualizacoes-e-nova-missao",
+    "title": "Runescape"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

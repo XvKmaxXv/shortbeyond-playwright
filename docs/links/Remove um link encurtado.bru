@@ -1,0 +1,27 @@
+meta {
+  name: Remove um link encurtado
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://localhost:3333/api/links/01KYQEWSRAR7HX9Q4SJJNBYK5Z
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFLSDkwSEIxOEpZMkdFNFdKOUJNSzJHUk4iLCJleHAiOjE3ODU0MzI2NzAsImlhdCI6MTc4NTM0NjI3MH0.HPFKuOPY_9tHR2Hdka7apxLs0tDoqlYwvbDpEoCibq4
+}
+
+body:json {
+  {
+    "original_url": "https://secure.runescape.com/m=news/l=3/adiante-em-fevereiro-atualizacoes-e-nova-missao",
+    "title": "Runescape"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
