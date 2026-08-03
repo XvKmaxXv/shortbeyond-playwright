@@ -6,7 +6,7 @@ on:
       base_api:
         description: URL da API
         required: true
-        default: http://localhost:3000
+        default: http://localhost:3333
 
 jobs:
   test:
