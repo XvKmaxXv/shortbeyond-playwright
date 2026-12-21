@@ -1,6 +1,6 @@
-# Playwright Além da Interface
+# ShortBeyond: testes de API e performance
 
-![API Tests](https://github.com/XvKmaxXv/shortbeyond-playwright/actions/workflows/api-tests.yml/badge.svg)
+![API Tests](https://github.com/XvKmaxXv/shortbeyond-playwright/actions/workflows/api-tests.yml/badge.svg?branch=main)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Artillery](https://img.shields.io/badge/Artillery-1E1E1E?style=flat-square&logo=artillery&logoColor=white)
@@ -20,7 +20,6 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 - [Como rodar](#como-rodar)
 - [CI/CD](#cicd)
 - [Boas práticas aplicadas](#boas-práticas-aplicadas)
-- [Além do curso](#além-do-curso)
 
 ## Stack
 
