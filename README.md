@@ -9,7 +9,7 @@
 
 Automação de **testes de API** com Playwright e **testes de performance** com Artillery para a ShortBeyond, uma API de encurtamento de links com cadastro, login e gestão de links.
 
-> Projeto de estudo desenvolvido no curso **[Playwright Além da Interface](https://www.udemy.com/)** (Udemy). A API testada e a base do projeto vêm do curso; a automação foi feita por mim.
+> Projeto de estudo desenvolvido no curso **[Playwright Além da Interface](https://www.udemy.com/course/playwright-alem-da-interface/)** (Udemy). A API testada e a base do projeto vêm do curso; a automação foi feita por mim.
 
 ## Sumário
 
@@ -20,6 +20,7 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 - [Como rodar](#como-rodar)
 - [CI/CD](#cicd)
 - [Boas práticas aplicadas](#boas-práticas-aplicadas)
+- [Além do curso](#além-do-curso)
 
 ## Stack
 
@@ -34,14 +35,14 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 
 ## Cenários cobertos
 
-**20 testes de API**, entre caminho feliz e cenários negativos.
+**32 testes de API** para todas as rotas, cobrindo caminho feliz, cenários negativos e **autorização**. Os resultados esperados seguem o contrato da API (Swagger).
 
 ### Autenticação
 
 | Endpoint | Cenários |
 | --- | --- |
-| `POST /auth/register` | Cadastro com sucesso · e-mail já em uso · e-mail inválido · nome não informado · senha não informada · e-mail não informado |
-| `POST /auth/login` | Login com sucesso · senha incorreta · e-mail não cadastrado · e-mail não informado · senha não informada |
+| `POST /api/auth/register` | Cadastro com sucesso · e-mail já em uso · e-mail inválido · nome não informado · senha não informada · e-mail não informado |
+| `POST /api/auth/login` | Login com sucesso · senha incorreta · e-mail não cadastrado · e-mail não informado · senha não informada |
 
 ### Links
 
@@ -49,7 +50,17 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 | --- | --- |
 | `POST /api/links` | Encurtar link com sucesso · URL original não informada · título não informado · URL original inválida |
 | `GET /api/links` | Lista de links do usuário · lista vazia |
-| `DELETE /api/links/:id` | Remover link · id inexistente |
+| `DELETE /api/links/:id` | Remover link · id inexistente · mesmo link removido duas vezes · id em formato inválido |
+
+### Autorização
+
+| Cenário | Rotas | Resultado esperado |
+| --- | --- | --- |
+| Sem token | `POST`, `GET` e `DELETE /api/links` | 401 · "Header Authorization é obrigatório" |
+| Token sem o prefixo `Bearer` | `GET /api/links` | 401 · "Use o formato: Bearer <token>" |
+| Token inválido (texto qualquer ou assinatura alterada) | `POST`, `GET` e `DELETE /api/links` | 401 · "Token expirado ou malformado" ⚠️ ver [Além do curso](#além-do-curso) |
+| Remover link de outro usuário | `DELETE /api/links/:id` | Bloqueado com 400 · "acesso negado", e o link continua existindo para o dono |
+| Listar links de outro usuário | `GET /api/links` | 200 · lista vazia, enquanto o dono continua vendo o próprio link |
 
 ### Saúde da API
 
@@ -100,7 +111,7 @@ shortbeyond-playwright/
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/) 20 ou superior
+- [Node.js](https://nodejs.org/) 22.13 ou superior
 - [Yarn](https://yarnpkg.com/)
 - [Docker](https://www.docker.com/) com Docker Compose
 
@@ -130,7 +141,10 @@ A API fica em `http://localhost:3333`. Para derrubar: `docker compose down`.
 yarn test
 
 # Só um grupo
-npx playwright test playwright/e2e/auth
+yarn playwright test playwright/e2e/auth
+
+# Só os testes de links
+yarn playwright test playwright/e2e/links
 
 # Abrir o relatório HTML
 yarn report
@@ -139,8 +153,8 @@ yarn report
 ### Testes de performance
 
 ```bash
-npx artillery run performance/tests/health.yaml
-npx artillery run performance/tests/spike.yaml --output performance/reports/spike.json
+yarn artillery run performance/tests/health.yaml
+yarn artillery run performance/tests/spike.yaml --output performance/reports/spike.json
 ```
 
 ### Variáveis de ambiente
@@ -159,8 +173,27 @@ Os testes de API rodam no **GitHub Actions** a cada push e pull request na `main
 - **Fixtures** do Playwright que injetam os serviços em cada teste
 - **Factories com Faker**: cada teste cria a própria massa, sem dependência entre cenários
 - **Cenários negativos** para cada endpoint, não só o caminho feliz
+- **Esperado vindo do contrato**: status e mensagens conferidos contra o Swagger da API
+- **Verificação do efeito, não só da resposta**: nos testes de autorização, o teste confere que o link continua existindo para o dono
+- **Bugs documentados com `test.fail`**: o comportamento errado fica registrado no código, com comentário, sem deixar o CI vermelho
 - URL da API fora do código, em variável de ambiente
 
+## Além do curso
+
+Por conta própria, acrescentei:
+
+- **Testes de autorização**: acesso sem token, token inválido, token sem `Bearer` e isolamento entre usuários
+- **Exploração da API contra o contrato (Swagger)**, com conferência dos dados direto no banco
+- **CI no GitHub Actions**, subindo a API e o banco com Docker a cada push
+- Refatoração da camada de serviço (token opcional) e padronização dos specs
+
+### Achados
+
+| Tipo | Descrição |
+| --- | --- |
+| 🐞 Bug | Com token inválido, a API responde 401 corretamente, mas a mensagem é o erro interno da biblioteca de JWT, em inglês ("token is malformed: token contains an invalid number of segments" ou "token signature is invalid: signature is invalid"), em vez de "Token expirado ou malformado", como define o Swagger. Acontece em todas as rotas protegidas. Os testes estão marcados com `test.fail`. |
+| ⚠️ Divergência | `DELETE /api/links/:id` responde **404** ("Link não encontrado") para link inexistente, já removido ou com id em formato inválido, mas o Swagger documenta **400** para esses casos. Os testes seguem o comportamento real, com comentário. |
+| 💡 Melhoria | Ao tentar remover o link de outro usuário, a API bloqueia corretamente e responde 400 ("acesso negado"), conforme o Swagger. Sugestão: usar 403, o padrão HTTP para falta de permissão. |
 
 ---
 
