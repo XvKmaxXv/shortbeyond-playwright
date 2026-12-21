@@ -1,6 +1,5 @@
 import {test, expect} from '../../support/fixtures'
-import { getUserWithLinks } from '../../support/factories/user'
-
+import { getUser, getUserWithLinks } from '../../support/factories/user'
 test.describe('GET /api/links' , ()=> {
     test('deve retornar a lista de links encurtados do usuário', async ({auth, links}) => {
         const user = getUserWithLinks(5)
@@ -34,4 +33,38 @@ test.describe('GET /api/links' , ()=> {
         expect(body.data).toHaveLength(0)
         expect(body.message).toBe('Links Encurtados')
     })
+    test('não deve listar link quando o token nao for informado ', async ({ links }) => {
+        const response = await links.getLinks()
+        expect(response.status()).toBe(401)
+        const { message } = await response.json()
+        expect(message).toBe('Header Authorization é obrigatório')
+    })
+    test('não deve listar um link de outro usuário', async ({ auth, links }) => {
+        const userFirst = getUserWithLinks(1)
+        await auth.createUser(userFirst)
+        const tokenFirst = await auth.getToken(userFirst)
+        const userSecond = getUser()
+        await auth.createUser(userSecond)
+        const tokenSecond = await auth.getToken(userSecond)
+        const createResponse = await links.createLink(userFirst.links[0], tokenFirst)
+        expect(createResponse.status()).toBe(201)
+        const responseSecond = await links.getLinks(tokenSecond)
+        expect(responseSecond.status()).toBe(200)
+        const body = await responseSecond.json()
+        expect(body.message).toBe('Links Encurtados')
+        expect(body.count).toBe(0)
+        expect(body.data).toHaveLength(0)
+        const responseFirst = await links.getLinks(tokenFirst)
+        const bodyFirst = await responseFirst.json()
+        expect(bodyFirst.data).toHaveLength(1)
+    })
+    // BUG: a API retorna o erro interno da biblioteca JWT, em inglês, em vez da mensagem do contrato
+    test.fail('nao deve listar quando um token invalido e informado', async ({ links }) => {
+        const token = 'dfkasmksamdksamkdsamkdsaksdak'
+        const response = await links.getLinks(token)
+        expect(response.status()).toBe(401)
+        const { message } = await response.json()
+        expect(message).toBe('Token expirado ou malformado')
+    })
+
 })
