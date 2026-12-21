@@ -1,0 +1,60 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Instalar dependências
+        run: yarn install --frozen-lockfile
+
+      - name: Subir a API e o banco
+        run: docker compose up -d --wait
+
+      - name: Aguardar a API responder
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3333/health > /dev/null; then
+              echo "API no ar"
+              exit 0
+            fi
+            echo "Aguardando a API... ($i)"
+            sleep 2
+          done
+          echo "A API não respondeu a tempo"
+          docker compose logs shortb-api
+          exit 1
+
+      - name: Rodar os testes de API
+        run: yarn test
+        env:
+          BASE_API: http://localhost:3333
+
+      - name: Publicar o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Logs da API em caso de falha
+        if: failure()
+        run: docker compose logs shortb-api

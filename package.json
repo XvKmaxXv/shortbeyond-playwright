@@ -8,7 +8,10 @@
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.2.3"
   },
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
   "dependencies": {
     "artillery": "^2.0.33",
     "dotenv": "^17.4.2"
