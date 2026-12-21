@@ -29,3 +29,9 @@ services:
     depends_on:
       shortb-db:
         condition: service_healthy
+  shortb-adminer:
+    image: adminer
+    container_name: shortb-adminer
+    ports:
+      - "8080:8080"
+    profiles: ["tools"]
