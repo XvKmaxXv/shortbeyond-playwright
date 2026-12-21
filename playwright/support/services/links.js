@@ -12,7 +12,7 @@ export const linksService = (request) => {
 
     }
 
-    const creatAndReturnLinkId = async (link, token) => {
+    const createAndReturnLinkId = async (link, token) => {
         const response = await createLink(link,token)
         const body = await response.json()
         return body.data.id
@@ -39,7 +39,7 @@ export const linksService = (request) => {
         createLink , 
         getLinks , 
         removeLink,
-        creatAndReturnLinkId
+        createAndReturnLinkId
     }
 
 }

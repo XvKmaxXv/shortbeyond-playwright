@@ -1,8 +1,8 @@
 import {test, expect} from '../../support/fixtures'
 import { getUserWithLinks } from '../../support/factories/user'
 
-test.describe('GET /links' , ()=> {
-    test('deve retornar uma lista de links pre-encurtdados', async ({auth, links}) => {
+test.describe('GET /api/links' , ()=> {
+    test('deve retornar a lista de links encurtados do usuário', async ({auth, links}) => {
         const user = getUserWithLinks(5)
         await auth.createUser(user)
         const token = await auth.getToken(user)

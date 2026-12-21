@@ -1,9 +1,9 @@
 // @ts-check
 import { test, expect } from '@playwright/test'
 
-test('deve verificar se a api esta online', async ({ request }) => {
+test('deve verificar se a API está online', async ({ request }) => {
   
-  const response = await request.get('http://localhost:3333/health')
+  const response = await request.get('/health')
 
   expect(response.status()).toBe(200)
 

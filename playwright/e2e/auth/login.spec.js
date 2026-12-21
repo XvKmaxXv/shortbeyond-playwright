@@ -1,8 +1,7 @@
 import {test , expect} from '../../support/fixtures'
-import { authService } from '../../support/services/auth'
 import {getUser} from '../../support/factories/user'
 
-test.describe('Post /auth/login' , () =>{
+test.describe('POST /api/auth/login' , () =>{
 
     test('deve fazer o login com sucesso' ,  async ({auth})=> {
 
@@ -23,7 +22,7 @@ test.describe('Post /auth/login' , () =>{
 
     })
 
-    test ('nao deve logar com senha incorreta' , async ({auth})=>{
+    test ('não deve logar com senha incorreta' , async ({auth})=>{
 
         const user = getUser()
         const respCreate = await auth.createUser(user)
@@ -37,7 +36,7 @@ test.describe('Post /auth/login' , () =>{
 
     })
 
-    test ('nao deve logar com email que nao foi cadastrado' , async ({auth})=>{
+    test ('não deve logar com e-mail não cadastrado' , async ({auth})=>{
         const user = {
             email: 'matheus@email.com.rb' ,
             password: '12345'
@@ -51,7 +50,7 @@ test.describe('Post /auth/login' , () =>{
 
     })
 
-    test ('nao deve logar quando o email nao é informado' , async ({auth})=>{
+    test ('não deve logar quando o e-mail não é informado' , async ({auth})=>{
         const user = {
             password: '12345'
         }
@@ -64,7 +63,7 @@ test.describe('Post /auth/login' , () =>{
 
     })
 
-    test ('nao deve logar quando o campo senha  nao é informado' , async ({auth})=>{
+    test ('não deve logar quando a senha não é informada' , async ({auth})=>{
         const user = {
             email: 'matheus@email.com.rb' 
         }

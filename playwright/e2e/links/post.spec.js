@@ -2,15 +2,16 @@ import { expect, test } from '../../support/fixtures'
 
 import { getUserWithLink } from '../../support/factories/user'
 
-test.describe('Post /api/links', () => {
-    const user = getUserWithLink()
+test.describe('POST /api/links', () => {
+    let user
     let token
 
     test.beforeEach(async ({ auth }) => {
-        
+
+        user = getUserWithLink()
         await auth.createUser(user)
         token = await auth.getToken(user)
-        
+
     })
 
     test('deve encurtar um novo link', async ({ links }) => {
@@ -25,29 +26,28 @@ test.describe('Post /api/links', () => {
         expect(message).toBe('Link criado com sucesso')
     })
 
-    test('Nao deve encurtar quando a url original nao e informada' , async ({links})=> {
-        const response = await links.createLink({...user.link, original_url: ''}, token)
+    test('não deve encurtar quando a URL original não é informada', async ({ links }) => {
+        const response = await links.createLink({ ...user.link, original_url: '' }, token)
         expect(response.status()).toBe(400)
         const { message } = await response.json()
 
         expect(message).toBe('O campo \'OriginalURL\' é obrigatório')
     })
 
-    
-    test('Nao deve encurtar quando  o titulo nao e informada' , async ({links})=> {
 
-        const response = await links.createLink({...user.link, title: ''}, token)
+    test('não deve encurtar quando o título não é informado', async ({ links }) => {
+
+        const response = await links.createLink({ ...user.link, title: '' }, token)
         expect(response.status()).toBe(400)
         const { message } = await response.json()
-        console.log(message)
 
         expect(message).toBe('O campo \'Title\' é obrigatório')
 
     })
 
-    test('Nao deve encurtar quando a url original e invalido' , async ({links})=> {
+    test('não deve encurtar quando a URL original é inválida', async ({ links }) => {
 
-        const response = await links.createLink({...user.link, original_url: 'teste@teste.com.br'}, token)
+        const response = await links.createLink({ ...user.link, original_url: 'teste@teste.com.br' }, token)
         expect(response.status()).toBe(400)
         const { message } = await response.json()
 
