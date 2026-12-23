@@ -9,7 +9,7 @@
 
 Automação de **testes de API** com Playwright e **testes de performance** com Artillery para a ShortBeyond, uma API de encurtamento de links com cadastro, login e gestão de links.
 
-> Projeto de estudo desenvolvido no curso **[Playwright Além da Interface](https://www.udemy.com/course/playwright-alem-da-interface/)** (Udemy). A API testada e a base do projeto vêm do curso; a automação foi feita por mim.
+> Projeto de estudo desenvolvido no curso **[Playwright Além da Interface](https://www.udemy.com/course/playwright-alem-da-interface/)** , do **Fernando Papito** (Udemy). A API testada e a base do projeto vêm do curso; a automação foi feita por mim.
 
 ## Sumário
 
