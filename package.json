@@ -2,6 +2,10 @@
   "name": "shortbeyond",
   "version": "1.0.0",
   "main": "index.js",
+  "author": "Fernando Papito",
+  "contributors": [
+    "Matheus Peyerl (automação dos testes)"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@faker-js/faker": "^10.3.0",
