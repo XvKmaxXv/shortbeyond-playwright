@@ -1,6 +1,6 @@
 # ShortBeyond: testes de API e performance
 
-![API Tests](https://github.com/XvKmaxXv/shortbeyond-playwright/actions/workflows/api-tests.yml/badge.svg?branch=main)
+![API Tests](https://github.com/matheus-peyerl/shortbeyond-playwright/actions/workflows/api-tests.yml/badge.svg?branch=main)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Artillery](https://img.shields.io/badge/Artillery-1E1E1E?style=flat-square&logo=artillery&logoColor=white)
@@ -118,7 +118,7 @@ shortbeyond-playwright/
 ### Instalação
 
 ```bash
-git clone https://github.com/XvKmaxXv/shortbeyond-playwright.git
+git clone https://github.com/matheus-peyerl/shortbeyond-playwright.git
 cd shortbeyond-playwright
 yarn install
 cp .env.example .env
@@ -197,4 +197,4 @@ Por conta própria, acrescentei:
 
 ---
 
-Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/XvKmaxXv)
+Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/matheus-peyerl)
