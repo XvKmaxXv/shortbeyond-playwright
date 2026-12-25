@@ -1,34 +1,34 @@
 config:
-  target: "http://localhost:3333/api"
+  target: 'http://localhost:3333/api'
   phases:
-    - name: "carga-usuarios"
+    - name: 'carga-usuarios'
       duration: 2000
       arrivalRate: 1
 
   payload:
-    path: "../data/usuarios.csv"
+    path: '../data/usuarios.csv'
     fields:
-      - "name"
-      - "email"
-      - "password"
+      - 'name'
+      - 'email'
+      - 'password'
     order: sequence
     skipHeader: true
   defaults:
     headers:
-      Content-Type: "application/json"
+      Content-Type: 'application/json'
 
 scenarios:
-  - name: "Cadastro com sucesso"
+  - name: 'Cadastro com sucesso'
     flow:
       - post:
-          url: "/auth/register"
+          url: '/auth/register'
           json:
-            name: "{{ name }}"
-            email: "{{ email }}"
-            password: "{{ password }}"
+            name: '{{ name }}'
+            email: '{{ email }}'
+            password: '{{ password }}'
           expect:
             - statusCode: 201
-            - hasProperty: "user"
+            - hasProperty: 'user'
             - match:
-                json: "$.message"
-                value: "Usuário cadastrado com sucesso!"
+                json: '$.message'
+                value: 'Usuário cadastrado com sucesso!'

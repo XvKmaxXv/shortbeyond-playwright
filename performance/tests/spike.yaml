@@ -1,120 +1,120 @@
 config:
-  target: "http://localhost:3333/api"
+  target: 'http://localhost:3333/api'
 
   payload:
-    path: "../data/usuarios.csv"
+    path: '../data/usuarios.csv'
     fields:
-      - "name"
-      - "email"
-      - "password"
+      - 'name'
+      - 'email'
+      - 'password'
 
   phases:
-    - name: "warmup"
+    - name: 'warmup'
       duration: 30
       arrivalRate: 5
 
-    - name: "ramp-up"
+    - name: 'ramp-up'
       duration: 30
       arrivalRate: 5
       rampTo: 20
 
-    - name: "spike"
+    - name: 'spike'
       duration: 30
       arrivalRate: 100
 
-    - name: "drop"
+    - name: 'drop'
       duration: 10
       arrivalRate: 100
       rampTo: 10
 
-    - name: "recovery"
+    - name: 'recovery'
       duration: 10
       arrivalRate: 5
 
   default:
     headers:
-      Content-Type: "application/json"
+      Content-Type: 'application/json'
 
 scenarios:
-  - name: "Criar Link"
+  - name: 'Criar Link'
     weight: 50
     flow:
       - post:
-          url: "/auth/login"
+          url: '/auth/login'
           json:
-            email: "{{ email }}"
-            password: "{{ password }}"
+            email: '{{ email }}'
+            password: '{{ password }}'
           capture:
-            json: "$.data.token"
-            as: "authToken"
+            json: '$.data.token'
+            as: 'authToken'
           expect:
             - statusCode: 200
-            - hasProperty: "data.token"
+            - hasProperty: 'data.token'
             - match:
-                json: "$.message"
-                value: "Login realizado com sucesso!"
+                json: '$.message'
+                value: 'Login realizado com sucesso!'
 
       - post:
-          url: "/links"
+          url: '/links'
           headers:
-            Authorization: "Bearer {{ authToken }}"
+            Authorization: 'Bearer {{ authToken }}'
           json:
-            original_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            title: "Rick Rolling"
+            original_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+            title: 'Rick Rolling'
           expect:
             - statusCode: 201
-            - hasProperty: "data.short_code"
+            - hasProperty: 'data.short_code'
 
-  - name: "Listar Links"
+  - name: 'Listar Links'
     weight: 30
     flow:
       - post:
-          url: "/auth/login"
+          url: '/auth/login'
           json:
-            email: "{{ email }}"
-            password: "{{ password }}"
+            email: '{{ email }}'
+            password: '{{ password }}'
           capture:
-            json: "$.data.token"
-            as: "authToken"
+            json: '$.data.token'
+            as: 'authToken'
           expect:
             - statusCode: 200
 
       - get:
-          url: "/links"
+          url: '/links'
           headers:
-            Authorization: "Bearer {{ authToken }}"
+            Authorization: 'Bearer {{ authToken }}'
           expect:
             - statusCode: 200
-            - hasProperty: "data"
+            - hasProperty: 'data'
 
-  - name: "Fluxo Completo"
+  - name: 'Fluxo Completo'
     weight: 20
     flow:
       - post:
-          url: "/auth/login"
+          url: '/auth/login'
           json:
-            email: "{{ email }}"
-            password: "{{ password }}"
+            email: '{{ email }}'
+            password: '{{ password }}'
           capture:
-            json: "$.data.token"
-            as: "authToken"
+            json: '$.data.token'
+            as: 'authToken'
           expect:
             - statusCode: 200
 
       - post:
-          url: "/links"
+          url: '/links'
           headers:
-            Authorization: "Bearer {{ authToken }}"
+            Authorization: 'Bearer {{ authToken }}'
           json:
-            original_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            title: "Rick Rolling"
+            original_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+            title: 'Rick Rolling'
           expect:
             - statusCode: 201
 
       - get:
-          url: "/links"
+          url: '/links'
           headers:
-            Authorization: "Bearer {{ authToken }}"
+            Authorization: 'Bearer {{ authToken }}'
           expect:
             - statusCode: 200
-            - hasProperty: "data"
+            - hasProperty: 'data'

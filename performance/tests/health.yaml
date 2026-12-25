@@ -1,20 +1,20 @@
 config:
-  target: "http://localhost:3333"
+  target: 'http://localhost:3333'
   phases:
-    - name: "health-check"
+    - name: 'health-check'
       duration: 30
       arrivalRate: 5
 
 scenarios:
-  - name: "Health Check"
+  - name: 'Health Check'
     flow:
       - get:
-          url: "/health"
+          url: '/health'
           expect:
             - statusCode: 200
             - equals:
-                - "shortbeyond-api"
-                - "{{ service }}"
+                - 'shortbeyond-api'
+                - '{{ service }}'
             - equals:
-                - "healthy"
-                - "{{ status }}"
+                - 'healthy'
+                - '{{ status }}'

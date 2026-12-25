@@ -24,14 +24,15 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 
 ## Stack
 
-| Ferramenta | Uso |
-| --- | --- |
-| Playwright | Testes de API (`request`) |
-| JavaScript | Linguagem dos testes |
-| Faker | Geração de massa de dados |
-| Artillery | Testes de carga e de pico |
-| Bruno | Coleção de requisições para explorar a API manualmente |
-| dotenv | Configuração por variáveis de ambiente |
+| Ferramenta | Uso                                                    |
+| ---------- | ------------------------------------------------------ |
+| Playwright | Testes de API (`request`)                              |
+| JavaScript | Linguagem dos testes                                   |
+| Faker      | Geração de massa de dados                              |
+| Artillery  | Testes de carga e de pico                              |
+| Bruno      | Coleção de requisições para explorar a API manualmente |
+| dotenv     | Configuração por variáveis de ambiente                 |
+| Prettier   | Formatação do código, conferida no CI                  |
 
 ## Cenários cobertos
 
@@ -39,46 +40,46 @@ Automação de **testes de API** com Playwright e **testes de performance** com 
 
 ### Autenticação
 
-| Endpoint | Cenários |
-| --- | --- |
+| Endpoint                  | Cenários                                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `POST /api/auth/register` | Cadastro com sucesso · e-mail já em uso · e-mail inválido · nome não informado · senha não informada · e-mail não informado |
-| `POST /api/auth/login` | Login com sucesso · senha incorreta · e-mail não cadastrado · e-mail não informado · senha não informada |
+| `POST /api/auth/login`    | Login com sucesso · senha incorreta · e-mail não cadastrado · e-mail não informado · senha não informada                    |
 
 ### Links
 
-| Endpoint | Cenários |
-| --- | --- |
-| `POST /api/links` | Encurtar link com sucesso · URL original não informada · título não informado · URL original inválida |
-| `GET /api/links` | Lista de links do usuário · lista vazia |
-| `DELETE /api/links/:id` | Remover link · id inexistente · mesmo link removido duas vezes · id em formato inválido |
+| Endpoint                | Cenários                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `POST /api/links`       | Encurtar link com sucesso · URL original não informada · título não informado · URL original inválida |
+| `GET /api/links`        | Lista de links do usuário · lista vazia                                                               |
+| `DELETE /api/links/:id` | Remover link · id inexistente · mesmo link removido duas vezes · id em formato inválido               |
 
 ### Autorização
 
-| Cenário | Rotas | Resultado esperado |
-| --- | --- | --- |
-| Sem token | `POST`, `GET` e `DELETE /api/links` | 401 · "Header Authorization é obrigatório" |
-| Token sem o prefixo `Bearer` | `GET /api/links` | 401 · "Use o formato: Bearer <token>" |
-| Token inválido (texto qualquer ou assinatura alterada) | `POST`, `GET` e `DELETE /api/links` | 401 · "Token expirado ou malformado" ⚠️ ver [Além do curso](#além-do-curso) |
-| Remover link de outro usuário | `DELETE /api/links/:id` | Bloqueado com 400 · "acesso negado", e o link continua existindo para o dono |
-| Listar links de outro usuário | `GET /api/links` | 200 · lista vazia, enquanto o dono continua vendo o próprio link |
+| Cenário                                                | Rotas                               | Resultado esperado                                                           |
+| ------------------------------------------------------ | ----------------------------------- | ---------------------------------------------------------------------------- |
+| Sem token                                              | `POST`, `GET` e `DELETE /api/links` | 401 · "Header Authorization é obrigatório"                                   |
+| Token sem o prefixo `Bearer`                           | `GET /api/links`                    | 401 · "Use o formato: Bearer <token>"                                        |
+| Token inválido (texto qualquer ou assinatura alterada) | `POST`, `GET` e `DELETE /api/links` | 401 · "Token expirado ou malformado" ⚠️ ver [Além do curso](#além-do-curso)  |
+| Remover link de outro usuário                          | `DELETE /api/links/:id`             | Bloqueado com 400 · "acesso negado", e o link continua existindo para o dono |
+| Listar links de outro usuário                          | `GET /api/links`                    | 200 · lista vazia, enquanto o dono continua vendo o próprio link             |
 
 ### Saúde da API
 
-| Endpoint | Cenários |
-| --- | --- |
+| Endpoint      | Cenários                 |
+| ------------- | ------------------------ |
 | `GET /health` | API online e respondendo |
 
 ## Testes de performance
 
 Scripts do Artillery em `performance/tests`, com massa de 5.000 usuários em `performance/data/usuarios.csv`.
 
-| Script | O que testa |
-| --- | --- |
-| `health.yaml` | Disponibilidade da API sob carga constante |
-| `pre-cadastro.yaml` | Carga inicial de usuários a partir do CSV |
-| `cadastro.yaml` | Cadastro com sucesso e com e-mail duplicado |
-| `login.yaml` | Login com sucesso e com senha incorreta |
-| `spike.yaml` | Teste de pico: aquecimento, rampa até 20 req/s, pico de 100 req/s, queda e recuperação, criando e listando links |
+| Script              | O que testa                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `health.yaml`       | Disponibilidade da API sob carga constante                                                                       |
+| `pre-cadastro.yaml` | Carga inicial de usuários a partir do CSV                                                                        |
+| `cadastro.yaml`     | Cadastro com sucesso e com e-mail duplicado                                                                      |
+| `login.yaml`        | Login com sucesso e com senha incorreta                                                                          |
+| `spike.yaml`        | Teste de pico: aquecimento, rampa até 20 req/s, pico de 100 req/s, queda e recuperação, criando e listando links |
 
 Os relatórios de execução ficam em `performance/reports`.
 
@@ -159,8 +160,8 @@ yarn artillery run performance/tests/spike.yaml --output performance/reports/spi
 
 ### Variáveis de ambiente
 
-| Variável | Descrição | Exemplo |
-| --- | --- | --- |
+| Variável   | Descrição  | Exemplo                 |
+| ---------- | ---------- | ----------------------- |
 | `BASE_API` | URL da API | `http://localhost:3333` |
 
 ## CI/CD
@@ -189,11 +190,11 @@ Por conta própria, acrescentei:
 
 ### Achados
 
-| Tipo | Descrição |
-| --- | --- |
-| 🐞 Bug | Com token inválido, a API responde 401 corretamente, mas a mensagem é o erro interno da biblioteca de JWT, em inglês ("token is malformed: token contains an invalid number of segments" ou "token signature is invalid: signature is invalid"), em vez de "Token expirado ou malformado", como define o Swagger. Acontece em todas as rotas protegidas. Os testes estão marcados com `test.fail`. |
-| ⚠️ Divergência | `DELETE /api/links/:id` responde **404** ("Link não encontrado") para link inexistente, já removido ou com id em formato inválido, mas o Swagger documenta **400** para esses casos. Os testes seguem o comportamento real, com comentário. |
-| 💡 Melhoria | Ao tentar remover o link de outro usuário, a API bloqueia corretamente e responde 400 ("acesso negado"), conforme o Swagger. Sugestão: usar 403, o padrão HTTP para falta de permissão. |
+| Tipo           | Descrição                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🐞 Bug         | Com token inválido, a API responde 401 corretamente, mas a mensagem é o erro interno da biblioteca de JWT, em inglês ("token is malformed: token contains an invalid number of segments" ou "token signature is invalid: signature is invalid"), em vez de "Token expirado ou malformado", como define o Swagger. Acontece em todas as rotas protegidas. Os testes estão marcados com `test.fail`. |
+| ⚠️ Divergência | `DELETE /api/links/:id` responde **404** ("Link não encontrado") para link inexistente, já removido ou com id em formato inválido, mas o Swagger documenta **400** para esses casos. Os testes seguem o comportamento real, com comentário.                                                                                                                                                        |
+| 💡 Melhoria    | Ao tentar remover o link de outro usuário, a API bloqueia corretamente e responde 400 ("acesso negado"), conforme o Swagger. Sugestão: usar 403, o padrão HTTP para falta de permissão.                                                                                                                                                                                                            |
 
 ---
 

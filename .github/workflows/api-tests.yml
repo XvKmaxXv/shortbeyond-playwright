@@ -28,6 +28,9 @@ jobs:
       - name: Subir a API e o banco
         run: docker compose up -d --wait
 
+      - name: Conferir a formatação
+        run: yarn format:check
+
       - name: Aguardar a API responder
         run: |
           for i in $(seq 1 30); do
